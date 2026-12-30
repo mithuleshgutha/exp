@@ -13,6 +13,7 @@ const productionRoutes  = require("./routes/production");
 const userRoutes        = require("./routes/users");
 const accountRoutes     = require("./routes/accounts");
 const exportRoutes      = require("./routes/export");
+const dhanaRoutes       = require("./routes/dhana");
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use(express.static("public"));
 
 // Public route
 app.use("/api/auth", authRoutes);
+app.use("/api/dhana", dhanaRoutes);   // open: the Dhana workflow needs no login
 
 // Protected routes
 app.use("/api/customers",    authMiddleware, customerRoutes);

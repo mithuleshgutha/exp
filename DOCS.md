@@ -29,6 +29,7 @@ Industrial Operations Tracker. Node.js/Express backend, PostgreSQL (Supabase), B
 | Account Ledger | `/account-ledger.html?id=X` | All |
 | Stock | `/stock.html` | All |
 | Users | `/users.html` | Admin only |
+| Dhana Workflow | `/dhana.html` | No login |
 
 ---
 
@@ -40,6 +41,19 @@ Industrial Operations Tracker. Node.js/Express backend, PostgreSQL (Supabase), B
 - Admin extras: reset stock button, Users page, delete transactions
 
 Default admin: `username: admin`, `password: admin123`
+
+---
+
+## Dhana Workflow
+
+Opened from the recycle icon on the login page or dashboard. Needs no login: anyone with the URL can view, add, edit and delete. Has its own tables (`dhana_customers`, `dhana_entries`), separate from the main customers, transactions, accounts and stock.
+
+- **Entries:** scrap purchase (kg), production (bags made), bag sale, payment in, payment out
+- **Payment modes:** Cash, Company PhonePe, Siva PhonePe
+- **Customer balance:** opening balance + unpaid sales − unpaid scrap purchases − payments in + payments out (positive = to receive)
+- **Stock:** bags = produced − sold; scrap left (kg) = purchased − bags produced × 25
+- Deleting a customer also deletes their entries. Deletes are soft (rows stay in the database)
+- Walk-in sales and purchases (no customer) must be paid in full
 
 ---
 

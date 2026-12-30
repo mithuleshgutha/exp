@@ -1,4 +1,5 @@
 const pool = require("./db");
+const createDhanaTables = require("./dhana-schema");
 
 async function initDB() {
     try {
@@ -144,6 +145,8 @@ async function initDB() {
         await pool.query(`ALTER TABLE production ADD COLUMN IF NOT EXISTS drip_type  VARCHAR(20)`);
         await pool.query(`ALTER TABLE production ADD COLUMN IF NOT EXISTS drip_spec  VARCHAR(100)`);
         await pool.query(`ALTER TABLE production ADD COLUMN IF NOT EXISTS coating    BOOLEAN DEFAULT FALSE`);
+
+        await createDhanaTables();
 
         console.log("DB initialised successfully");
     } catch (err) {
